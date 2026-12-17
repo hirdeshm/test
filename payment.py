@@ -1,15 +1,17 @@
-class Payment:
+from abc import ABC,abstractmethod
+class Payment(ABC):
     def __init__(self, balance=100):
         self.balance = balance
-
+    @abstractmethod
     def pay(self, amount):
-        raise NotImplementedError("Subclass must implement pay()")
+        pass
 
 
 class CardsPay(Payment):
     def pay(self, amount):
         self.balance -= amount
         print("Card payment successful")
+      
 
 
 class Upi(Payment):
